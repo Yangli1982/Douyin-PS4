@@ -1,0 +1,32 @@
+name: Douyin PS4 Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build PS4 Homebrew
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build with OpenOrbis
+        uses: OpenOrbis/toolchain-action@main
+        with:
+          version: v0.5.1
+          command: |
+            make
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Douyin-PS4-Build
+          path: |
+            eboot.bin
+            build/
+          if-no-files-found: warn
